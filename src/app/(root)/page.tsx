@@ -2,7 +2,7 @@ import { GlassNavbar } from "@/features/dashboard/components/glass-navbar";
 import { HomeBackground } from "@/features/dashboard/components/home-background";
 import { PromptInput } from "@/features/dashboard/components/prompt-input";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <div className="relative flex min-h-screen flex-1 flex-col">
       <HomeBackground />
