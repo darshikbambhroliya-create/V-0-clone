@@ -1,5 +1,6 @@
 import { GlassNavbar } from "@/features/dashboard/components/glass-navbar";
 import { HomeBackground } from "@/features/dashboard/components/home-background";
+import { ProjectGrid } from "@/features/dashboard/components/project-grid";
 import { PromptInput } from "@/features/dashboard/components/prompt-input";
 
 export default function HomePage() {
@@ -17,6 +18,7 @@ export default function HomePage() {
           </p>
         </div>
         <PromptInput />
+        <ProjectGrid />
       </main>
     </div>
   );

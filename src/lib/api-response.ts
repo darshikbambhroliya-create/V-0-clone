@@ -83,3 +83,14 @@ export class ApiResponse {
     };
   }
 }
+
+/**
+ * Unwraps an {@link ActionResult}: returns `result.data` on success,
+ * or throws an {@link AppError} on failure (ideal for TanStack Query).
+ */
+export function unwrapActionResult<T>(result: ActionResult<T>): T {
+  if (!result.success) {
+    throw new AppError(result.message, result.statusCode, result.code);
+  }
+  return result.data;
+}
