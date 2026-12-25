@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowUp, ChevronDown, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -11,21 +12,30 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
+import { Spinner } from "@/components/ui/spinner";
 import {
   getRandomPromptTemplate,
   promptTemplateCategories,
 } from "@/features/dashboard/components/prompt-templet";
+import { useCreateProject } from "@/features/projects/hooks/porjects";
 
 export function PromptInput() {
   const [prompt, setPrompt] = useState("");
+  const router = useRouter();
+  const { mutate: createProject, isPending } = useCreateProject();
 
   function handleSubmit() {
     const trimmed = prompt.trim();
     if (!trimmed) return;
-    toast.success("Prompt submitted (UI preview only)", {
-      description: trimmed,
+
+    createProject(trimmed, {
+      onSuccess: (project) => {
+        router.push(`/projects/${project.id}`);
+      },
+      onError: (error) => {
+        toast.error(error.message || "Project could not be created");
+      },
     });
-    setPrompt("");
   }
 
   /**
@@ -52,6 +62,7 @@ export function PromptInput() {
           onChange={(event) => setPrompt(event.target.value)}
           placeholder="Ask chai0 to build..."
           rows={4}
+          disabled={isPending}
           className="min-h-24 px-4 pt-4 text-sm"
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.shiftKey) {
@@ -72,10 +83,10 @@ export function PromptInput() {
             size="icon-sm"
             variant="default"
             onClick={handleSubmit}
-            disabled={!prompt.trim()}
+            disabled={!prompt.trim() || isPending}
             aria-label="Submit prompt"
           >
-            <ArrowUp />
+            {isPending ? <Spinner className="size-4" /> : <ArrowUp />}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
@@ -95,6 +106,7 @@ export function PromptInput() {
                     variant="outline"
                     size="sm"
                     className="rounded-full"
+                    disabled={isPending}
                     onClick={() => applySuggestion(templatePrompt)}
                   >
                     <Icon />
@@ -112,6 +124,7 @@ export function PromptInput() {
             variant="ghost"
             size="sm"
             className="rounded-full text-muted-foreground"
+            disabled={isPending}
             onClick={shuffleSuggestions}
           >
             <RefreshCw />

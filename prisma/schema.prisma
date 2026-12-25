@@ -11,3 +11,61 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id        String     @id @default(cuid())
+  ClerkId   String     @unique
+  email     String     @unique
+  firstName String?
+  lastName  String?
+  name      String?
+  imgUrl    String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  projects  Projects[]
+
+  @@map("users")
+}
+
+model Projects {
+  id        String     @id @default(cuid())
+  name      String
+  userId    String
+  user      User       @relation(fields: [userId], references: [id])
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  messages  Messages[]
+}
+
+enum MessageRole {
+  USER
+  ASSISANT
+}
+
+enum MessageType {
+  RESULT
+  ERROR
+}
+
+model Messages {
+  id        String      @id @default(cuid())
+  content   String
+  role      MessageRole
+  type      MessageType
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  projectId String
+  project   Projects    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fragment  Fragments[]
+}
+
+model Fragments {
+  id         String   @id @default(cuid())
+  messageId  String   @unique
+  message    Messages @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  sandboxUrl String
+  title      String
+  file       Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
