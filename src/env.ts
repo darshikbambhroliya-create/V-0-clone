@@ -5,7 +5,8 @@ export const env = createEnv({
   server: {
     CLERK_SECRET_KEY: z.string().min(1),
     DATABASE_URL: z.url(),
-    E2B_API_KEY:z.string()
+    E2B_API_KEY:z.string(),
+    GOOGLE_API_KEY: z.string().min(1),
   },
   client: {
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().min(1),
@@ -15,6 +16,7 @@ export const env = createEnv({
   },
   runtimeEnv: {
     E2B_API_KEY:process.env.E2B_API_KEY,
+    GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
     CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
     DATABASE_URL: process.env.DATABASE_URL,
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:

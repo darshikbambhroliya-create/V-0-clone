@@ -2,6 +2,7 @@
 
 import { getCurrentUser } from "@/features/auth/action";
 import { MessageRole, MessageType } from "@/generated/prisma/enums";
+import { inngest } from "@/inngest/client";
 import { ApiResponse, AppError } from "@/lib/api-response";
 import { prisma } from "@/utils/db";
 import { generateSlug } from "random-word-slugs";
@@ -27,7 +28,13 @@ export const createProject = async (value: string) => {
       },
     });
 
-
+    await inngest.send({
+      name:"code-agent/run",
+      data:{
+        value,
+        projectId:project.id
+      }
+    })
     return ApiResponse.success(project, "Project created successfully", 201);
   } catch (error) {
     return ApiResponse.error(error, "Internal error", 500);
