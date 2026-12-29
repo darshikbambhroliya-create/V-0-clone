@@ -17,6 +17,9 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import { convertFilesToTreeItems } from "@/lib/utils";
+import { TreeView } from "./TreeView";
+import { CodeView } from "./code-view";
 
 
 /**
