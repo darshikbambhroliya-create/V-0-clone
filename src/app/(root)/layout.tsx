@@ -5,11 +5,10 @@ async function UserOnboarding() {
   const result = await onBoardUser();
 
   if (!result.success) {
-    console.error(result.code, result.message);
+   
     return null;
   }
 
-  console.log(result.data.id);
   return null;
 }
 
